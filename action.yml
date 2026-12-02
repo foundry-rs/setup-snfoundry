@@ -20,7 +20,7 @@ runs:
   using: "composite"
   steps:
     - name: Set up Universal Sierra Compiler
-      uses: software-mansion/setup-universal-sierra-compiler@v1
+      uses: software-mansion/setup-universal-sierra-compiler@30c139bca57cc0561cfae6f5353825bbc42c9f37 # v1.0.1
 
     - name: Set up Starknet Foundry
       shell: bash
