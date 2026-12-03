@@ -13,8 +13,8 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4.4.0
+      - uses: actions/setup-node@v3.9.1
         with:
           node-version: 20.x
           cache: "npm"
@@ -28,7 +28,7 @@ jobs:
   test-action:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
 
       - name: Get scarb version
         id: extractScarbVersion
@@ -39,12 +39,12 @@ jobs:
 
           echo "scarbVersion=$version" >> "$GITHUB_OUTPUT"
       - name: Setup Scarb
-        uses: software-mansion/setup-scarb@v1
+        uses: software-mansion/setup-scarb@v1.6.2
         with:
           scarb-version: ${{ steps.extractScarbVersion.outputs.scarbVersion }}
 
       - name: Test local action
-        uses: ./
+        uses: $/
         with:
           starknet-foundry-version: latest
 
@@ -61,17 +61,17 @@ jobs:
   test-action-with-tools-file:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
 
       - name: "Create .tool-versions file"
         shell: bash
         run: echo -en 'scarb 2.5.0 \nstarknet-foundry 0.16.0' > .tool-versions
 
       - name: "Setup Scarb using `.tool-versions` file"
-        uses: software-mansion/setup-scarb@v1
+        uses: software-mansion/setup-scarb@v1.6.2
 
       - name: "Setup foundry using `.tool-versions` file"
-        uses: ./
+        uses: $/
 
       - run: snforge --version | grep "snforge 0.16.0"
         shell: bash
@@ -79,15 +79,15 @@ jobs:
   test-action-with-fixed-version:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
 
       - name: "Setup Scarb"
-        uses: software-mansion/setup-scarb@v1
+        uses: software-mansion/setup-scarb@v1.6.2
         with:
           scarb-version: 2.9.4
 
       - name: "Setup foundry using fixed version"
-        uses: ./
+        uses: $/
         with:
           starknet-foundry-version: 0.44.0
 
@@ -107,13 +107,13 @@ jobs:
   test-action-with-nightly:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
 
       - name: "Setup Scarb"
-        uses: software-mansion/setup-scarb@v1
+        uses: software-mansion/setup-scarb@v1.6.2
 
       - name: "Setup foundry using nightly version"
-        uses: ./
+        uses: $/
         with:
           starknet-foundry-version: nightly-2026-04-06
 
